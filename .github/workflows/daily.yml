@@ -37,8 +37,16 @@ jobs:
 
       # ---- 持久化缓存：字幕 + 已处理视频列表 ----
       # 跨次运行复用，避免每天重烧 Supadata 额度 / MiniMax token
+      # actions/cache 遇到不存在的路径会直接 fail step，必须先确保它们存在
+      - name: Ensure cache paths exist
+        run: |
+          touch videos_state.json
+          mkdir -p articles
+          echo "videos_state.json ok, articles/ ok"
+
       - name: Restore cache
         uses: actions/cache@v4
+        continue-on-error: true
         with:
           path: |
             videos_state.json
