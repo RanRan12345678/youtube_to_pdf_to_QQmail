@@ -2,8 +2,10 @@ name: Daily Newsletter Pipeline
 
 on:
   schedule:
-    # 每天早上 7:00 (Asia/Shanghai = UTC+8)
-    - cron: "0 23 * * *"
+    # GitHub 整点调度最容易延迟或丢弃，用非整点错峰 + 双补偿
+    - cron: "17 23 * * *"   # 北京 07:17 主跑
+    - cron: "43 2 * * *"    # 北京 10:43 补偿 1
+    - cron: "29 5 * * *"    # 北京 13:29 补偿 2
   workflow_dispatch:  # 也支持手动触发（Actions 面板里点 Run workflow）
 
 concurrency:
@@ -35,14 +37,13 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # ---- 持久化缓存：字幕 + 已处理视频列表 ----
-      # 跨次运行复用，避免每天重烧 Supadata 额度 / MiniMax token
-      # actions/cache 遇到不存在的路径会直接 fail step，必须先确保它们存在
+      # ---- 持久化缓存：仅状态机核心文件（可重建产物 articles/ 不进缓存）----
+      # actions/cache 在 restore 时若 path 中目录不存在会直接崩 step；
+      # 这里只缓存两个单文件，彻底消除目录不存在的风险
       - name: Ensure cache paths exist
         run: |
-          touch videos_state.json
-          mkdir -p articles
-          echo "videos_state.json ok, articles/ ok"
+          touch videos_state.json transcripts_cache.json
+          echo "cache placeholder files ready"
 
       - name: Restore cache
         uses: actions/cache@v4
@@ -51,12 +52,11 @@ jobs:
           path: |
             videos_state.json
             transcripts_cache.json
-            articles/
-          # key 含 run_id 保证每次唯一 → 必然保存新缓存；
-          # restore-keys 前缀命中让状态从最近一次运行延续
-          key: newsletter-cache-v2-${{ runner.os }}-${{ github.run_id }}
+          # key 含 run_id 保证每次必然保存新缓存；
+          # restore-keys 前缀让状态从最近一次运行延续
+          key: newsletter-cache-v3-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
-            newsletter-cache-v2-${{ runner.os }}-
+            newsletter-cache-v3-${{ runner.os }}-
 
       # ---- 运行时拼 .env（不进 git，完全从 Secrets 注入） ----
       - name: Create .env from Secrets
