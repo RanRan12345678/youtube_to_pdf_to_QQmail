@@ -5,6 +5,8 @@ Each video advances: discovered → transcripted → article_written → sent.
 A failed step resumes from that step on the next run, relying on cached data.
 """
 
+import time
+
 from get_videos import main as fetch_videos
 from get_transcripts import get_transcript
 from write_articles import write_article, summarize_article
@@ -81,6 +83,9 @@ def run():
                            title=video["title"], channel=video["channel"], url=video["url"])
         ready.append({"video_id": vid, "title": video["title"], "channel": video["channel"],
                       "url": video["url"], "article": article, "summary": summary})
+
+        # Pace requests to avoid tripping Supadata's per-minute rate limit on GitHub
+        time.sleep(2)
 
     if not ready:
         print("\nNo articles ready to send.")

@@ -57,9 +57,9 @@ jobs:
             transcripts_cache.json
           # key 含 run_id 保证每次必然保存新缓存；
           # restore-keys 前缀让状态从最近一次运行延续
-          key: newsletter-cache-v3-${{ runner.os }}-${{ github.run_id }}
+          key: newsletter-cache-v2-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
-            newsletter-cache-v3-${{ runner.os }}-
+            newsletter-cache-v2-${{ runner.os }}-
 
       # ---- 运行时拼 .env（不进 git，完全从 Secrets 注入） ----
       - name: Create .env from Secrets
