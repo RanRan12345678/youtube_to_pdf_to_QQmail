@@ -17,12 +17,16 @@ STATUS_DISCOVERED = "discovered"
 STATUS_TRANSCRIPTED = "transcripted"
 STATUS_ARTICLE_WRITTEN = "article_written"
 STATUS_SENT = "sent"
+STATUS_NO_TRANSCRIPT = "no_transcript"  # terminal: video has no captions, never retry
 
 
 def load_state():
-    if os.path.exists(STATE_FILE):
-        with open(STATE_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
+    if os.path.exists(STATE_FILE) and os.path.getsize(STATE_FILE) > 0:
+        try:
+            with open(STATE_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except (json.JSONDecodeError, OSError):
+            print(f"  ⚠ {STATE_FILE} is empty/corrupt, starting fresh")
     return {"videos": {}}
 
 
@@ -69,6 +73,8 @@ def sync_videos(videos):
             }
             pending.append(video)
             print(f"  🆕 New video discovered: {video['title'][:50]}...")
+        elif info.get("status") == STATUS_NO_TRANSCRIPT:
+            print(f"  ⏭ Skipping (no transcript): {video['title'][:50]}...")
         elif info.get("status") != STATUS_SENT:
             pending.append(video)
         else:
@@ -97,6 +103,11 @@ def save_article(video_id, data):
 def mark_sent(video_ids):
     for vid in video_ids:
         _update(vid, status=STATUS_SENT)
+
+
+def mark_no_transcript(video_id, reason=""):
+    """Mark a video as permanently having no transcript — it is skipped forever."""
+    _update(video_id, status=STATUS_NO_TRANSCRIPT, no_transcript_reason=reason)
 
 
 def summary():

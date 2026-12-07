@@ -43,9 +43,13 @@ def run():
         print(f"  state: {tracker.get_status(vid)}")
 
         # Step 2: Get transcript (local cache → Supadata → youtube-transcript-api)
-        transcript = get_transcript(vid)
+        transcript, no_transcript = get_transcript(vid)
+        if no_transcript:
+            tracker.mark_no_transcript(vid)
+            print("  ⊘ No transcript for this video — marked terminal, Supadata won't be called again")
+            continue
         if not transcript:
-            print("  ⚠ No transcript available, skipping")
+            print("  ⚠ No transcript available (transient failure), will retry next run")
             continue
         tracker.set_status(vid, tracker.STATUS_TRANSCRIPTED,
                            title=video["title"], channel=video["channel"], url=video["url"])

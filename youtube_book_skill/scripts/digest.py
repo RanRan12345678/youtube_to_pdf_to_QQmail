@@ -125,11 +125,22 @@ def cmd_fetch(days):
             candidates.append(item)
 
     pending = sync_state(candidates)
+
+    cache = load_json(CACHE_FILE, {})
+
+    seen = {v["video_id"] for v in pending}
+    for vid, info in state["videos"].items():
+        if info["status"] == S_TRANSCRIPTED and vid not in seen:
+            pending.append({"video_id": vid, "title": info.get("title", ""),
+                            "channel": info.get("channel", ""),
+                            "url": info.get("url", ""),
+                            "description": "", "published_at": ""})
+            seen.add(vid)
+
     if not pending:
         print(json.dumps({"worklist": [], "note": "no new videos"}, ensure_ascii=False))
         return
 
-    cache = load_json(CACHE_FILE, {})
     worklist = []
     for v in pending:
         vid = v["video_id"]

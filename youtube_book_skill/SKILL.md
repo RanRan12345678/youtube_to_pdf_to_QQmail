@@ -39,7 +39,7 @@ pip install requests reportlab
 ## 执行流程
 
 第 1 步 拉视频与字幕：python scripts/digest.py fetch --days 7
-输出 {"worklist": [...]}，每项含 video_id、title、description、channel、url、published_at、transcript。worklist 为空则告知用户“没有新视频”并结束。状态机与字幕缓存保证老视频零请求。
+输出 {"worklist": [...]}，每项含 video_id、title、description、channel、url、published_at、transcript。worklist 除新视频外，还可能包含上次运行中断遗留的视频（字幕已拉取但文章未写完，其 transcript 来自本地缓存），请一并补写文章。worklist 为空则告知用户“没有新视频”并结束。状态机与字幕缓存保证老视频零请求。
 
 第 2 步 撰写文章（由你完成，不调用外部 AI API）
 对 worklist 每一项写 articles/<video_id>.json，字段：video_id、title、channel、url、created（YYYY-MM-DD）、summary（不超过 100 字的简体中文总结）、article（markdown 正文）。

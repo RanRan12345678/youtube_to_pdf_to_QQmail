@@ -42,7 +42,10 @@ jobs:
       # 这里只缓存两个单文件，彻底消除目录不存在的风险
       - name: Ensure cache paths exist
         run: |
-          touch videos_state.json transcripts_cache.json
+          # Write valid empty JSON (not 0-byte files) so the pipeline doesn't crash
+          # if the cache restore below misses. Restore overwrites these on a hit.
+          echo '{"videos":{}}' > videos_state.json
+          echo '{}' > transcripts_cache.json
           echo "cache placeholder files ready"
 
       - name: Restore cache
