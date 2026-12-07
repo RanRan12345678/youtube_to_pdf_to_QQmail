@@ -8,7 +8,7 @@ instead of re-calling paid APIs.
 
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 STATE_FILE = os.path.join(os.path.dirname(__file__), "videos_state.json")
 ARTICLES_DIR = os.path.join(os.path.dirname(__file__), "articles")
@@ -100,9 +100,23 @@ def save_article(video_id, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
+def _beijing_today():
+    """Runner 是 UTC，配额按北京时间算自然日。"""
+    return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+
+
 def mark_sent(video_ids):
+    today = _beijing_today()
     for vid in video_ids:
-        _update(vid, status=STATUS_SENT)
+        _update(vid, status=STATUS_SENT, sent_date=today)
+
+
+def sent_today_count():
+    """今日（北京时间）已发送的视频数，用于每日配额控制。"""
+    today = _beijing_today()
+    return sum(1 for info in load_state()["videos"].values()
+               if info.get("status") == STATUS_SENT
+               and info.get("sent_date") == today)
 
 
 def mark_no_transcript(video_id, reason=""):

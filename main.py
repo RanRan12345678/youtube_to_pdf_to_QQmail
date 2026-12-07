@@ -61,13 +61,19 @@ def run():
 
     log(f"待处理视频 {len(pending)} 个")
 
-    # Cap work per run so a single job always finishes within the timeout.
-    # The rest is handled by the next scheduled slot (3 slots/day), and state is
-    # persisted to the state branch so progress accumulates across runs.
-    MAX_VIDEOS_PER_RUN = 3
-    if len(pending) > MAX_VIDEOS_PER_RUN:
-        log(f"本轮只处理 {MAX_VIDEOS_PER_RUN}/{len(pending)} 个，其余交给下一个调度时段")
-        pending = pending[:MAX_VIDEOS_PER_RUN]
+    # 每天最多处理 3 个（按北京时间算自然日），配额用完则当天跳过，
+    # 剩余视频留到明天由后续调度继续。配额按当日已发送数统计，
+    # 存在状态文件里，重启/换机器都不会丢。
+    DAILY_LIMIT = 3
+    sent_today = tracker.sent_today_count()
+    remaining = DAILY_LIMIT - sent_today
+    if sent_today >= DAILY_LIMIT:
+        log(f"今日配额已用完（今日已发送 {sent_today}/{DAILY_LIMIT} 个），"
+            f"剩余 {len(pending)} 个明天继续")
+        return
+    if len(pending) > remaining:
+        log(f"今日剩余配额 {remaining} 个，本轮处理 {remaining}/{len(pending)} 个，其余明天继续")
+        pending = pending[:remaining]
 
     ready = []
     total = len(pending)
