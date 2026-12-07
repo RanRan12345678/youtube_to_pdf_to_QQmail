@@ -98,7 +98,7 @@ def get_transcript(video_id):
                     SUPADATA_TRANSCRIPT_URL,
                     params={"url": youtube_url, "text": "true"},
                     headers={"x-api-key": SUPADATA_API_KEY},
-                    timeout=60,
+                    timeout=20,
                 )
                 if response.status_code == 200:
                     data = response.json()

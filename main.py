@@ -5,7 +5,9 @@ Each video advances: discovered → transcripted → article_written → sent.
 A failed step resumes from that step on the next run, relying on cached data.
 """
 
+import sys
 import time
+from datetime import datetime
 
 from get_videos import main as fetch_videos
 from get_transcripts import get_transcript
@@ -13,69 +15,102 @@ from write_articles import write_article, summarize_article
 from send_email import send_newsletter
 import video_tracker as tracker
 
+try:
+    sys.stdout.reconfigure(line_buffering=True)
+except Exception:
+    pass
+
+_RUN_START = time.time()
+
+
+def log(msg):
+    elapsed = time.time() - _RUN_START
+    ts = datetime.now().strftime("%H:%M:%S")
+    print(f"[{ts} +{elapsed:6.1f}s] {msg}", flush=True)
+
+
+def _timed(label, fn, *args, **kwargs):
+    log(f"▶ {label} ...")
+    t0 = time.time()
+    try:
+        result = fn(*args, **kwargs)
+    except Exception as e:
+        log(f"✗ {label} 失败，耗时 {time.time() - t0:.1f}s — {type(e).__name__}: {e}")
+        raise
+    log(f"✓ {label} — {time.time() - t0:.1f}s")
+    return result
+
 
 def run():
-    print("=" * 60)
-    print("  YOUTUBE NEWSLETTER GENERATOR")
-    print("=" * 60)
-    print(f"  State: {tracker.summary()}")
+    log("=" * 60)
+    log("YOUTUBE NEWSLETTER GENERATOR")
+    log("=" * 60)
+    log(f"State: {tracker.summary()}")
 
-    # Step 1: Fetch latest videos from your channels
-    print("\n📺 STEP 1: Fetching latest videos...\n")
-    videos = fetch_videos()
+    videos = _timed("STEP 1 拉取频道最新视频（YouTube Data API）", fetch_videos)
 
     if not videos:
-        print("No videos found. Check your channel list.")
+        log("未获取到视频，请检查频道列表配置")
         return
 
-    # Step 1b: Register new videos / collect unfinished ones (resume workset)
-    print("\n🔍 Checking for unfinished videos...\n")
-    pending = tracker.sync_videos(videos)
+    pending = _timed("STEP 2 同步状态机 / 收集待处理视频", tracker.sync_videos, videos)
 
     if not pending:
-        print("Nothing to do. All videos have been sent before.")
+        log("没有待处理视频，全部已发送")
         return
 
-    print(f"\n  → {len(pending)} video(s) to process\n")
+    log(f"待处理视频 {len(pending)} 个")
+
+    # Cap work per run so a single job always finishes within the timeout.
+    # The rest is handled by the next scheduled slot (3 slots/day), and state is
+    # persisted to the state branch so progress accumulates across runs.
+    MAX_VIDEOS_PER_RUN = 3
+    if len(pending) > MAX_VIDEOS_PER_RUN:
+        log(f"本轮只处理 {MAX_VIDEOS_PER_RUN}/{len(pending)} 个，其余交给下一个调度时段")
+        pending = pending[:MAX_VIDEOS_PER_RUN]
 
     ready = []
-    for video in pending:
+    total = len(pending)
+    for idx, video in enumerate(pending, 1):
         vid = video["video_id"]
-        print(f"\n--- {video['title'][:60]}")
-        print(f"  state: {tracker.get_status(vid)}")
+        log(f"[{idx}/{total}] 开始处理：{video['title'][:60]} (state={tracker.get_status(vid)})")
 
-        # Step 2: Get transcript (local cache → Supadata → youtube-transcript-api)
-        transcript, no_transcript = get_transcript(vid)
+        transcript, no_transcript = _timed(
+            f"STEP 3 取字幕 video_id={vid}（Supadata≤45s + YouTube 兜底）",
+            get_transcript, vid)
         if no_transcript:
             tracker.mark_no_transcript(vid)
-            print("  ⊘ No transcript for this video — marked terminal, Supadata won't be called again")
+            log("⊘ 该视频确定无字幕，标记终止态，后续不再请求 Supadata")
             continue
         if not transcript:
-            print("  ⚠ No transcript available (transient failure), will retry next run")
+            log("⚠ 取字幕暂时失败（网络/限流），下次运行重试")
             continue
         tracker.set_status(vid, tracker.STATUS_TRANSCRIPTED,
                            title=video["title"], channel=video["channel"], url=video["url"])
         video["transcript"] = transcript
 
-        # Step 3: Write article + summary (cached on disk; AI only called when missing)
+        # Step 4/4b: Write article + summary (cached on disk; AI only called when missing)
         cached = tracker.load_article(vid)
         article = cached.get("article") if cached else None
         summary = cached.get("summary") if cached else None
 
         if article:
-            print("  ✓ Article loaded from local cache")
+            log("✓ 文章命中本地缓存，跳过 AI 写作")
         else:
-            article = write_article(video)
+            article = _timed(
+                f"STEP 4 AI 写文章 video_id={vid}（单次≤120s，最多续写 3 次）",
+                write_article, video)
             if not article:
-                print("  ✗ Article generation failed, will retry next run")
+                log("✗ 文章生成失败，下次运行重试")
                 continue
-            print("  ✓ Article generated")
+            log("✓ 文章生成完成")
 
         if not summary:
-            summary = summarize_article(article) or ""
-            print("  ✓ Summary generated" if summary else "  ⚠ Summary failed, will fallback to excerpt")
+            summary = _timed(
+                f"STEP 4b AI 生成简介 video_id={vid}", summarize_article, article) or ""
+            log("✓ 简介生成完成" if summary else "⚠ 简介生成失败，将用正文摘要兜底")
         else:
-            print("  ✓ Summary loaded from cache")
+            log("✓ 简介命中本地缓存")
 
         tracker.save_article(vid, {"title": video["title"], "channel": video["channel"],
                                    "url": video["url"], "article": article, "summary": summary})
@@ -88,22 +123,20 @@ def run():
         time.sleep(2)
 
     if not ready:
-        print("\nNo articles ready to send.")
+        log("没有可发送的文章")
         return
 
-    # Step 4: Send the newsletter via email
-    print("\n📧 STEP 4: Sending newsletter...\n")
-    success = send_newsletter(ready)
+    success = _timed("STEP 5 发送邮件（渲染 PDF + SMTP 投递）", send_newsletter, ready)
 
     if success:
         tracker.mark_sent([v["video_id"] for v in ready])
-        print(f"\n  ✓ Newsletter delivered, marked {len(ready)} video(s) as sent")
+        log(f"✓ 邮件已发送，{len(ready)} 个视频标记为 sent")
     else:
-        print("\n  ⚠ Email failed — articles stay at 'article_written', will retry delivery next run")
+        log("⚠ 邮件发送失败，文章保持 article_written，下次重试投递")
 
-    print("\n" + "=" * 60)
-    print("  DONE!")
-    print("=" * 60)
+    log("=" * 60)
+    log(f"完成，总耗时 {time.time() - _RUN_START:.1f}s")
+    log("=" * 60)
 
 
 if __name__ == "__main__":
