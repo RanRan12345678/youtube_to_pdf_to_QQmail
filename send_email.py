@@ -268,28 +268,32 @@ def create_pdf(articles):
         bottomMargin=18
     )
 
-    # Register Chinese fonts for macOS
-    try:
-        # Try to register PingFang SC (macOS default Chinese font)
-        pdfmetrics.registerFont(TTFont('PingFangSC', '/System/Library/Fonts/PingFang.ttc', subfontIndex=1))
-        chinese_font = 'PingFangSC'
-        print("  ✓ Using PingFang SC font for Chinese text")
-    except:
+    # 必须嵌入 TrueType 中文字体：reportlab 不支持 CFF/OTF，回退 Helvetica 会导致手机端显示方块
+    FONT_CANDIDATES = [
+        ("PingFangSC", "/System/Library/Fonts/PingFang.ttc", 1),
+        ("STHeiti", "/System/Library/Fonts/STHeiti Light.ttc", 0),
+        ("WQYMicroHei", "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc", 0),
+        ("DroidSansFallback", "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf", 0),
+        ("NotoSansCJK", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0),
+    ]
+    chinese_font = None
+    for name, path, idx in FONT_CANDIDATES:
+        if not os.path.exists(path):
+            continue
         try:
-            # Fallback to STHeiti
-            pdfmetrics.registerFont(TTFont('STHeiti', '/System/Library/Fonts/STHeiti Light.ttc', subfontIndex=0))
-            chinese_font = 'STHeiti'
-            print("  ✓ Using STHeiti font for Chinese text")
-        except:
-            try:
-                # Fallback to Noto Sans CJK (Linux / GitHub Actions runner)
-                pdfmetrics.registerFont(TTFont('NotoSansCJK', '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', subfontIndex=0))
-                chinese_font = 'NotoSansCJK'
-                print("  ✓ Using Noto Sans CJK font for Chinese text")
-            except:
-                # If all fail, use Helvetica (Chinese won't display properly)
-                chinese_font = 'Helvetica'
-                print("  ⚠ Warning: Chinese font not found, Chinese text may not display properly")
+            pdfmetrics.registerFont(TTFont(name, path, subfontIndex=idx))
+            chinese_font = name
+            print(f"  ✓ Embedded Chinese font: {name} ({path})")
+            break
+        except Exception as e:
+            print(f"  ⚠ Font {name} not embeddable: {type(e).__name__}: {e}")
+    if chinese_font:
+        pdfmetrics.registerFontFamily(chinese_font, normal=chinese_font,
+                                      bold=chinese_font, italic=chinese_font,
+                                      boldItalic=chinese_font)
+    else:
+        chinese_font = "Helvetica"
+        print("  ✗ No embeddable Chinese font — Chinese will break on mobile!")
 
     # Create styles
     styles = getSampleStyleSheet()
@@ -458,6 +462,13 @@ def create_pdf(articles):
             story.append(PageBreak())
 
     doc.multiBuild(story)
+
+    with open(filepath, "rb") as f:
+        pdf_bytes = f.read()
+    if b"/FontFile2" in pdf_bytes:
+        print(f"  ✓ Fonts embedded in PDF ({len(pdf_bytes) // 1024} KB)")
+    else:
+        print("  ✗ PDF has NO embedded font — mobile rendering will fail")
 
     print(f"  ✓ Created PDF: {filename}")
     return filepath
