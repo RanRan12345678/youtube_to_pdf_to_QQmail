@@ -1,0 +1,347 @@
+{
+  "videos": {
+    "iIHrpyXol0s": {
+      "title": "LinkedIn CEO: Founders Are Up 70%. AI Now Does the Boring Part",
+      "channel": "Silicon Valley Girl",
+      "url": "https://www.youtube.com/watch?v=iIHrpyXol0s",
+      "status": "sent",
+      "updated_at": "2026-12-07T09:15:44.394135"
+    },
+    "owRj-dBZscA": {
+      "title": "终于知道国家为啥禁赌了...",
+      "channel": "林亦LYi",
+      "url": "https://www.youtube.com/watch?v=owRj-dBZscA",
+      "status": "sent",
+      "updated_at": "2026-12-07T09:15:44.394555"
+    },
+    "mkR8ueA4a50": {
+      "title": "世界模型是怎么回事？从 Google 的 Genie 4 聊起：概念、演示、原理和用途",
+      "channel": "马克的技术工作坊",
+      "url": "https://www.youtube.com/watch?v=mkR8ueA4a50",
+      "status": "sent",
+      "updated_at": "2026-12-07T09:15:44.395122"
+    },
+    "w-qJVSKI0zk": {
+      "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+      "channel": "Latent Space",
+      "url": "https://www.youtube.com/watch?v=w-qJVSKI0zk",
+      "status": "sent",
+      "updated_at": "2026-12-07T12:11:33.043006",
+      "sent_date": "2026-12-07"
+    },
+    "nPeqb7so9L4": {
+      "title": "Local AI Memory (build with me)",
+      "channel": "Tina Huang",
+      "url": "https://www.youtube.com/watch?v=nPeqb7so9L4",
+      "status": "discovered",
+      "updated_at": "2026-12-07T09:12:04.633589"
+    },
+    "e0EGefCi7GE": {
+      "title": "It’s Boring, But These 8 AI Plugins Save You 10 Hours a Week",
+      "channel": "Jeff Su",
+      "url": "https://www.youtube.com/watch?v=e0EGefCi7GE",
+      "status": "sent",
+      "updated_at": "2026-12-07T12:11:33.043960",
+      "sent_date": "2026-12-07"
+    },
+    "O2NZbIlHUB4": {
+      "title": "Inside The Startup Connecting Bluetooth To Space",
+      "channel": "Y Combinator",
+      "url": "https://www.youtube.com/watch?v=O2NZbIlHUB4",
+      "status": "discovered",
+      "updated_at": "2026-12-07T09:12:04.633599"
+    },
+    "djB-2L5STiA": {
+      "title": "I Finally Figured Out ChatGPT Dots (It’s Scary Good)",
+      "channel": "Riley Brown",
+      "url": "https://www.youtube.com/watch?v=djB-2L5STiA",
+      "status": "sent",
+      "updated_at": "2026-12-07T17:30:54.790121",
+      "sent_date": "2026-12-08"
+    },
+    "p5bC9gIP3hQ": {
+      "title": "全球怎么同时陷入国债危机了？",
+      "channel": "小Lin说",
+      "url": "https://www.youtube.com/watch?v=p5bC9gIP3hQ",
+      "status": "sent",
+      "updated_at": "2026-12-09T19:25:55.708850",
+      "sent_date": "2026-12-10"
+    },
+    "ml0IsJkoBsw": {
+      "title": "Why AGI Misses the Real Manufacturing Problem with Lumaril Founders Ben Duffield and Mark Elliot",
+      "channel": "No Priors: AI, Machine Learning, Tech, & Startups",
+      "url": "https://www.youtube.com/watch?v=ml0IsJkoBsw",
+      "status": "discovered",
+      "updated_at": "2026-12-07T09:12:04.633613"
+    },
+    "M9jLT8Q0dXM": {
+      "title": "硅谷疯狂且失灵的估值体系，与Neolabs的未来｜对话Menlo Ventures合伙人Deedy Das 【101视频播客】",
+      "channel": "硅谷101",
+      "url": "https://www.youtube.com/watch?v=M9jLT8Q0dXM",
+      "status": "discovered",
+      "updated_at": "2026-12-07T09:12:04.633617"
+    },
+    "vWbrjkqwXkQ": {
+      "title": "AI News: Did AI Just Break The Entire Internet?",
+      "channel": "Matt Wolfe",
+      "url": "https://www.youtube.com/watch?v=vWbrjkqwXkQ",
+      "status": "discovered",
+      "updated_at": "2026-12-07T09:12:04.633622"
+    },
+    "tE0sz0p2DiY": {
+      "title": "This hasn't been made in Britain since World War 2.",
+      "channel": "Tom Scott",
+      "url": "https://www.youtube.com/watch?v=tE0sz0p2DiY",
+      "status": "discovered",
+      "updated_at": "2026-12-07T09:12:04.633627"
+    },
+    "gsHOvTvSJ_0": {
+      "title": "How to Repair Harm — in Relationships and Nations | Aria Florant | TED",
+      "channel": "TED",
+      "url": "https://www.youtube.com/watch?v=gsHOvTvSJ_0",
+      "status": "discovered",
+      "updated_at": "2026-12-07T09:12:04.633631"
+    },
+    "evmxl4KGqbY": {
+      "title": "How To Run And Build With Local AI Models",
+      "channel": "Tina Huang",
+      "url": "https://www.youtube.com/watch?v=evmxl4KGqbY",
+      "status": "sent",
+      "updated_at": "2026-12-07T12:11:33.043454",
+      "sent_date": "2026-12-07"
+    },
+    "4U6uNznuO98": {
+      "title": "The NEW Google Gemini is Insane (Master it in 15 Minutes)",
+      "channel": "Jeff Su",
+      "url": "https://www.youtube.com/watch?v=4U6uNznuO98",
+      "status": "sent",
+      "updated_at": "2026-12-07T17:30:54.788862",
+      "sent_date": "2026-12-08"
+    },
+    "JPt21ArQ8Ec": {
+      "title": "Robotics Hype vs. Reality | YC Paper Club",
+      "channel": "Y Combinator",
+      "url": "https://www.youtube.com/watch?v=JPt21ArQ8Ec",
+      "status": "sent",
+      "updated_at": "2026-12-07T17:30:54.789369",
+      "sent_date": "2026-12-08"
+    },
+    "smdGqiV2oyk": {
+      "title": "My two worst fears, in one place.",
+      "channel": "Tom Scott",
+      "url": "https://www.youtube.com/watch?v=smdGqiV2oyk",
+      "status": "discovered",
+      "updated_at": "2026-12-07T17:27:39.497988"
+    },
+    "qzcpdqdxeKo": {
+      "title": "The Skilled Workers That the Economy Is Overlooking | Tonya Hicks | TED",
+      "channel": "TED",
+      "url": "https://www.youtube.com/watch?v=qzcpdqdxeKo",
+      "status": "discovered",
+      "updated_at": "2026-12-07T17:27:39.497995"
+    },
+    "Ra9R_egIXLQ": {
+      "title": "How to Build a Factory for One Patient — Fred Parietti, Multiply Labs",
+      "channel": "Latent Space",
+      "url": "https://www.youtube.com/watch?v=Ra9R_egIXLQ",
+      "status": "discovered",
+      "updated_at": "2026-12-08T08:17:15.364607"
+    },
+    "cj1KIJu9-LI": {
+      "title": "I Solved the Biggest Problem With AI Agents...",
+      "channel": "Riley Brown",
+      "url": "https://www.youtube.com/watch?v=cj1KIJu9-LI",
+      "status": "sent",
+      "updated_at": "2026-12-08T17:06:05.339668",
+      "sent_date": "2026-12-09"
+    },
+    "W4TATlqBD0A": {
+      "title": "Google's Head of Research: AI Makes These 2 Skills Worth More",
+      "channel": "Silicon Valley Girl",
+      "url": "https://www.youtube.com/watch?v=W4TATlqBD0A",
+      "status": "sent",
+      "updated_at": "2026-12-08T17:06:05.338658",
+      "sent_date": "2026-12-09"
+    },
+    "RgKcyG61-3Y": {
+      "title": "⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify",
+      "channel": "Latent Space",
+      "url": "https://www.youtube.com/watch?v=RgKcyG61-3Y",
+      "status": "sent",
+      "updated_at": "2026-12-08T17:06:05.339159",
+      "sent_date": "2026-12-09"
+    },
+    "K3XG7ndEq74": {
+      "title": "Can the Sun Power Your Entire Life? | Actually Possible | TED",
+      "channel": "TED",
+      "url": "https://www.youtube.com/watch?v=K3XG7ndEq74",
+      "status": "discovered",
+      "updated_at": "2026-12-08T17:03:14.426894"
+    },
+    "kVrbqGu1NQM": {
+      "title": "How Ollama Stays Lean While Serving 10 Million Developers",
+      "channel": "Y Combinator",
+      "url": "https://www.youtube.com/watch?v=kVrbqGu1NQM",
+      "status": "sent",
+      "updated_at": "2026-12-09T19:25:55.708264",
+      "sent_date": "2026-12-10"
+    },
+    "Gx6o1LyyjQo": {
+      "title": "Ranking Every Single AI Model for 2027 (Image, Video & Audio)",
+      "channel": "Riley Brown",
+      "url": "https://www.youtube.com/watch?v=Gx6o1LyyjQo",
+      "status": "transcripted",
+      "updated_at": "2026-12-09T19:18:45.612460"
+    },
+    "CzFFCSy1aro": {
+      "title": "“人往后退一点”：在4000个应用和数亿行代码之间，AI如何进化淘宝？",
+      "channel": "硅谷101",
+      "url": "https://www.youtube.com/watch?v=CzFFCSy1aro",
+      "status": "sent",
+      "updated_at": "2026-12-10T17:23:17.690440",
+      "sent_date": "2026-12-11"
+    },
+    "Bf2pAcn394M": {
+      "title": "Sneaky AI Breakthroughs Everybody Missed",
+      "channel": "Matt Wolfe",
+      "url": "https://www.youtube.com/watch?v=Bf2pAcn394M",
+      "status": "sent",
+      "updated_at": "2026-12-11T18:45:12.511805",
+      "sent_date": "2026-12-12"
+    },
+    "CN8c1edTCew": {
+      "title": "Head of Instagram Reveals How the Top 1% Actually Work With AI",
+      "channel": "Silicon Valley Girl",
+      "url": "https://www.youtube.com/watch?v=CN8c1edTCew",
+      "status": "sent",
+      "updated_at": "2026-12-10T11:22:40.453051",
+      "sent_date": "2026-12-10"
+    },
+    "1a_GyeqyQuk": {
+      "title": "AI浪潮下，中国制造的破局之路｜对话Yeelight创始人姜兆宁",
+      "channel": "林亦LYi",
+      "url": "https://www.youtube.com/watch?v=1a_GyeqyQuk",
+      "status": "discovered",
+      "updated_at": "2026-12-10T11:21:32.913239"
+    },
+    "v3fDWFRzS7E": {
+      "title": "如何使用第三方模型驱动 Codex（无需 OpenAI 账号）",
+      "channel": "马克的技术工作坊",
+      "url": "https://www.youtube.com/watch?v=v3fDWFRzS7E",
+      "status": "discovered",
+      "updated_at": "2026-12-10T11:21:32.913244"
+    },
+    "mn0agTT8lG8": {
+      "title": "Here's the AI Roadmap You Actually Need",
+      "channel": "Tina Huang",
+      "url": "https://www.youtube.com/watch?v=mn0agTT8lG8",
+      "status": "discovered",
+      "updated_at": "2026-12-10T11:21:32.913250"
+    },
+    "VwKJVavqmqA": {
+      "title": "Gemini 4 Neon Changed His Company in a Week",
+      "channel": "Riley Brown",
+      "url": "https://www.youtube.com/watch?v=VwKJVavqmqA",
+      "status": "discovered",
+      "updated_at": "2026-12-10T11:21:32.913259"
+    },
+    "8BN8p5xDkzw": {
+      "title": "日元创40年新低，美国突然出手，怎么回事儿？",
+      "channel": "小Lin说",
+      "url": "https://www.youtube.com/watch?v=8BN8p5xDkzw",
+      "status": "discovered",
+      "updated_at": "2026-12-10T11:21:32.913263"
+    },
+    "EKJJyVzS340": {
+      "title": "Anthropic上市之际，深聊AI末日论、失控风险与中美合作｜对话《造神之后》作家Robert Wright【101视频播客】",
+      "channel": "硅谷101",
+      "url": "https://www.youtube.com/watch?v=EKJJyVzS340",
+      "status": "discovered",
+      "updated_at": "2026-12-10T11:21:32.913267"
+    },
+    "0V-4lQYNugA": {
+      "title": "You can't touch Stonehenge any more. Here's why.",
+      "channel": "Tom Scott",
+      "url": "https://www.youtube.com/watch?v=0V-4lQYNugA",
+      "status": "discovered",
+      "updated_at": "2026-12-10T11:21:32.913272"
+    },
+    "oHj_Bss8ipc": {
+      "title": "5 Ideas for Better Government in the US | Jeff Maurer | TED",
+      "channel": "TED",
+      "url": "https://www.youtube.com/watch?v=oHj_Bss8ipc",
+      "status": "discovered",
+      "updated_at": "2026-12-10T11:21:32.913276"
+    },
+    "-5qp6Z8sEGM": {
+      "title": "How I use Claude Code, Antigravity, and Codex Together (t3code guide)",
+      "channel": "Riley Brown",
+      "url": "https://www.youtube.com/watch?v=-5qp6Z8sEGM",
+      "status": "sent",
+      "updated_at": "2026-12-10T17:23:17.688898",
+      "sent_date": "2026-12-11"
+    },
+    "NDv2pe5dN9w": {
+      "title": "How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI",
+      "channel": "No Priors: AI, Machine Learning, Tech, & Startups",
+      "url": "https://www.youtube.com/watch?v=NDv2pe5dN9w",
+      "status": "sent",
+      "updated_at": "2026-12-10T17:23:17.689577",
+      "sent_date": "2026-12-11"
+    },
+    "oVWem9yjsLY": {
+      "title": "Your Phone Is Disgusting. Here’s How to Clean It | Lotti Tajouri | TED",
+      "channel": "TED",
+      "url": "https://www.youtube.com/watch?v=oVWem9yjsLY",
+      "status": "discovered",
+      "updated_at": "2026-12-10T17:19:56.031658"
+    },
+    "0SXVsOH_HLw": {
+      "title": "怒测市面上最火的AI赚钱方式！",
+      "channel": "林亦LYi",
+      "url": "https://www.youtube.com/watch?v=0SXVsOH_HLw",
+      "status": "sent",
+      "updated_at": "2026-12-11T22:19:36.275671",
+      "sent_date": "2026-12-12"
+    },
+    "BSh9_j5MtOA": {
+      "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine",
+      "channel": "Latent Space",
+      "url": "https://www.youtube.com/watch?v=BSh9_j5MtOA",
+      "status": "sent",
+      "updated_at": "2026-12-11T18:45:12.511229",
+      "sent_date": "2026-12-12"
+    },
+    "fAo8NndhFTU": {
+      "title": "The Digital Detectives Preserving the Truth of War | Hadi Al Khatib | TED",
+      "channel": "TED",
+      "url": "https://www.youtube.com/watch?v=fAo8NndhFTU",
+      "status": "discovered",
+      "updated_at": "2026-12-11T18:43:16.879300"
+    },
+    "4jnAd8OTUCg": {
+      "title": "AI News: 5 Things That Blew My Mind This Week",
+      "channel": "Matt Wolfe",
+      "url": "https://www.youtube.com/watch?v=4jnAd8OTUCg",
+      "status": "sent",
+      "updated_at": "2026-12-12T17:26:51.149296",
+      "sent_date": "2026-12-13"
+    },
+    "-V4VI0UIfO0": {
+      "title": "We are not ready for this...",
+      "channel": "Riley Brown",
+      "url": "https://www.youtube.com/watch?v=-V4VI0UIfO0",
+      "status": "sent",
+      "updated_at": "2026-12-12T17:26:51.148396",
+      "sent_date": "2026-12-13"
+    },
+    "K-7ml6dpVJo": {
+      "title": "How Devin Hit $1.3B in 2 Years: Cognition CEO Scott Wu on Agentic AI",
+      "channel": "No Priors: AI, Machine Learning, Tech, & Startups",
+      "url": "https://www.youtube.com/watch?v=K-7ml6dpVJo",
+      "status": "sent",
+      "updated_at": "2026-12-12T17:26:51.148838",
+      "sent_date": "2026-12-13"
+    }
+  }
+}
